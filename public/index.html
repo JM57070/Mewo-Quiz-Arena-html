@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mewo Quiz Arena — N1</title>
+
+  <!-- Typos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../style/style.css" />
+  <meta name="theme-color" content="#0b0f18" />
+</head>
+<body class="modeClair pageMewo" id="pageMewo">
+
+  <!-- Calques fond (vidéo accueil + colonnes + particules) -->
+  <video class="mediaFond" id="mediaFond" autoplay muted loop playsinline preload="auto"
+         poster="../assets/videos/welcome_bg.jpg" aria-hidden="true">
+    <source src="../assets/videos/welcome_bg.mp4" type="video/mp4" />
+  </video>
+  <div class="voileVideo" id="voileVideo" aria-hidden="true"></div>
+  <div class="colonnesLumineuses" id="colonnesLumineuses" aria-hidden="true"></div>
+  <canvas class="fondParticules" id="fondParticules" aria-hidden="true"></canvas>
+
+  <!-- En-tête -->
+  <header class="enTete" id="enTete">
+    <div class="rubanEntete">
+      <strong class="marqueLigne">MEWO QUIZ ARENA</strong>
+      <span class="compteurGlobal" id="compteurGlobal">0 / 15</span>
+    </div>
+    <div class="barreProgression" id="barreProgression" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progressionInterne" id="progressionInterne"></div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="contenuPrincipal" id="contenuPrincipal">
+
+    <!-- ACCUEIL -->
+    <section class="ecran ecranAccueil ecranActif" id="ecranAccueil" aria-labelledby="titreAccueil">
+      <div class="contenuAccueil" id="contenuAccueil">
+        <img src="../assets/img/logo_mewo.png" alt="Logo MEWO" class="logoMewo" id="logoMewo" />
+        <h2 class="sousTitreAccueil" id="sousTitreAccueil">QUIZ ARENA</h2>
+        <p class="accrocheAccueil" id="accrocheAccueil">15&nbsp;questions · 3&nbsp;niveaux</p>
+        <button class="boutonVivant grand primaire boutonDemarrer" id="boutonDemarrer">
+          <span aria-hidden="true">🎮</span> Jouer
+        </button>
+      </div>
+    </section>
+
+    <!-- TRANSITION NIVEAU 1 -->
+    <section class="ecran transitionNiveau ecranN1" id="ecranN1">
+      <div class="contenuTransition panneauVerre">
+        <span class="cartoucheNiveau">NIVEAU 1</span>
+        <h2 class="titreTransition">Découverte</h2>
+        <p class="texteTransition">
+          Cinq questions rapides et fun.<br />
+          Réponds à l’instinct — il n’y a pas de bonne ou mauvaise réponse.
+        </p>
+        <button class="boutonVivant primaire boutonStartN1" id="boutonStartN1">Commencer le niveau</button>
+      </div>
+    </section>
+
+    <!-- QUIZ N1 -->
+    <section class="ecran zoneQuiz" id="zoneQuiz" aria-live="polite" aria-atomic="true">
+      <div class="enteteNiveau" id="enteteNiveau">
+        <span class="badge cartoucheNiveau badgeNiveau">Niveau <strong id="niveauActuel">1</strong></span>
+      </div>
+
+      <div class="zoneQuestion panneauVerre" id="zoneQuestion">
+        <p class="intituleQuestion" id="intituleQuestion"></p>
+      </div>
+
+      <div class="grilleReponses grilleABCD" id="grilleReponses" role="group" aria-label="Choix de réponse">
+        <!-- options injectées ici -->
+      </div>
+
+      <div class="zoneNavigation" id="zoneNavigation">
+        <button class="boutonVivant discret boutonPrecedent" id="boutonPrecedent">Précédent</button>
+        <button class="boutonVivant secondaire boutonSuivant" id="boutonSuivant" disabled>Suivant</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Options UI (fixe, anti-chevauchement) -->
+  <aside class="panneauOptions" id="panneauOptions" aria-label="Options d’affichage">
+    <label class="ligneOption"><input type="checkbox" id="optionMouvement" /> <span>Réduire les animations</span></label>
+    <label class="ligneOption"><input type="checkbox" id="optionModeSombre" /> <span>Mode sombre</span></label>
+  </aside>
+
+  <!-- JS (ES Modules) -->
+  <script type="module" src="../script/niveau1.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* ====================== Thème / Variables ====================== */
+:root{
+  --fontTitre: 'Bebas Neue', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --fontTexte: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  --couleurInterface:#0b0f18;
+  --couleurTexte:#e9eef5;
+  --couleurTexteSecondaire:#b6c2cf;
+
+  --couleurAccent:#6c9ef8;      /* changée dynamiquement */
+  --couleurPole:#6c9ef8;        /* changée dynamiquement */
+  --couleurDeclinaison:#88b3ff; /* changée dynamiquement */
+
+  --rayon:16px;
+  --ombre:0 10px 30px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--couleurInterface);color:var(--couleurTexte);font-family:var(--fontTexte)}
+
+/* ====================== Calques de fond ====================== */
+.mediaFond{position:fixed;inset:0;z-index:-4;width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.05) contrast(1.05) brightness(.95)}
+.voileVideo{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg, rgba(7,10,18,.50), rgba(7,10,18,.80))}
+.colonnesLumineuses{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:repeating-linear-gradient(90deg, rgba(120,200,255,.08) 0 4px, transparent 4px 88px);
+  animation:respirationColonnes 6s ease-in-out infinite alternate}
+@keyframes respirationColonnes{0%{opacity:.22;filter:blur(0)}50%{opacity:.35;filter:blur(.3px)}100%{opacity:.22;filter:blur(0)}}
+
+.fondParticules{position:fixed;inset:0;z-index:-1}
+
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(1200px 900px at 50% 120%, rgba(0,255,255,.08), transparent 60%),
+    linear-gradient(transparent 65%, rgba(0,0,0,.25)),
+    repeating-linear-gradient(0deg, rgba(120,200,255,.08) 0 2px, transparent 2px 28px);
+  transform:perspective(900px) rotateX(18deg) translateY(8%);
+  transform-origin:center bottom; pointer-events:none}
+
+/* ====================== Header ====================== */
+.enTete{padding:12px 16px;position:sticky;top:0;z-index:2;backdrop-filter:blur(6px)}
+.rubanEntete{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.4px;color:var(--couleurTexteSecondaire);opacity:.95;margin-bottom:8px}
+.marqueLigne{color:var(--couleurTexteSecondaire)}
+.compteurGlobal{color:#bcd6ff}
+.barreProgression{height:6px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden}
+.progressionInterne{width:0%;height:100%;background:var(--couleurAccent);transition:width .25s ease}
+
+/* ====================== Layout général ====================== */
+.contenuPrincipal{padding:clamp(12px,2.2vw,22px);max-width:900px;margin:0 auto}
+.ecran{display:none}
+.ecranActif{display:block}
+.panneauVerre{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(150,180,255,.16);
+  border-radius:18px;padding:16px;
+  box-shadow:0 16px 40px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(6px)
+}
+
+/* ====================== Accueil ====================== */
+.ecranAccueil{min-height:calc(100dvh - env(safe-area-inset-bottom));display:grid;place-items:center;padding:24px;text-align:center}
+.contenuAccueil{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.logoMewo{width:clamp(160px,40vw,240px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.sousTitreAccueil{font-family:var(--fontTitre);margin:8px 0 2px;letter-spacing:.25rem;font-weight:800;color:#d9e6ff;text-transform:uppercase;font-size:clamp(20px,7vw,38px)}
+.accrocheAccueil{color:var(--couleurTexteSecondaire);margin-bottom:10px}
+
+/* ====================== Transitions de niveau ====================== */
+.transitionNiveau{min-height:calc(100dvh - env(safe-area-inset-bottom));display:grid;place-items:center;padding:16px;text-align:center}
+.contenuTransition{max-width:620px;padding:24px}
+.cartoucheNiveau{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;color:#d8ebff;border:1px solid rgba(180,220,255,.35);
+  background:linear-gradient(180deg, rgba(120,180,255,.14), rgba(60,120,255,.08));box-shadow:0 12px 30px rgba(0,50,120,.25), inset 0 -1px 0 rgba(255,255,255,.15)}
+.titreTransition{font-size:clamp(24px,7vw,36px);margin:12px 0;font-family:var(--fontTitre);text-transform:uppercase}
+.texteTransition{font-size:16px;color:var(--couleurTexteSecondaire);line-height:1.55;margin-bottom:24px}
+
+/* ====================== Quiz ====================== */
+.enteteNiveau{display:flex;align-items:center;gap:8px;margin:10px 0 12px}
+.badge{font-size:13px;color:#d8ebff;background:linear-gradient(180deg, rgba(120,180,255,.14), rgba(60,120,255,.08));border:1px solid rgba(180,220,255,.35);padding:6px 10px;border-radius:999px;box-shadow:var(--ombre)}
+.badge.secondaire{background:var(--couleurPole);color:#fff;border:none;opacity:.95}
+
+.zoneQuestion{border-radius:var(--rayon);padding:14px;margin-bottom:12px}
+.intituleQuestion{font-size:clamp(18px,3.8vw,22px);margin:6px 0}
+
+.grilleReponses{display:grid;gap:10px;margin:10px 0 14px}
+.grilleABCD{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grilleAB{grid-template-columns:repeat(1,minmax(0,1fr))}
+@media(min-width:420px){.grilleAB{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.carteReponse{position:relative;background:linear-gradient(180deg, rgba(30,36,51,.9), rgba(22,26,36,.92));color:#fff;border-radius:14px;padding:14px 12px;border:1px solid rgba(150,180,255,.14);box-shadow:0 6px 20px rgba(0,0,0,.15);overflow:hidden;transform:translateZ(0)}
+.carteReponse .libelleLettre{opacity:.7;font-weight:600;margin-right:6px}
+.carteReponse .ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .6s ease-out;pointer-events:none;opacity:.35;background:#fff}
+@keyframes ripple{to{transform:scale(22);opacity:0}}
+.carteReponse.selectionnee{outline:2px solid var(--couleurAccent);background:linear-gradient(180deg, rgba(45,55,80,.9), rgba(22,26,36,.92))}
+
+.zoneNavigation{display:flex;gap:10px;justify-content:space-between;margin-bottom:6px}
+
+/* Espace bas pour éviter tout chevauchement avec panneauOptions */
+.zoneQuiz{padding-bottom:96px}
+
+/* ====================== Résultats ====================== */
+.titreSection{font-family:var(--fontTitre);letter-spacing:.2rem;color:#d9e6ff;text-transform:uppercase;font-size:clamp(18px,6vw,26px)}
+.titreResultat{font-size:clamp(18px,5.2vw,22px);margin:6px 0 8px;color:#fff}
+.listeMetiers{margin:10px 0 0 16px}
+
+/* ====================== Boutons vivants ====================== */
+.boutonVivant{
+  --bg:var(--couleurAccent);
+  background:linear-gradient(180deg, color-mix(in oklab, var(--bg) 85%, #fff 0%), color-mix(in oklab, var(--bg) 70%, #000 20%));
+  color:#fff;border:0;border-radius:14px;padding:12px 16px;font-weight:800;letter-spacing:.2px;font-family:var(--fontTexte);
+  box-shadow:0 12px 24px color-mix(in srgb, var(--bg) 35%, #000 0%), inset 0 -2px 0 rgba(0,0,0,.18);
+  transform:translateY(0);transition:transform .08s ease, filter .18s ease, opacity .2s ease;position:relative;overflow:hidden
+}
+.boutonVivant::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;border:1px solid color-mix(in srgb, var(--bg) 65%, #fff 0%);opacity:.6}
+.boutonVivant:active{transform:translateY(2px) scale(.985)}
+.boutonVivant.discret{--bg:#2f3341;color:#e4e8f0}
+.boutonVivant.secondaire{--bg:var(--couleurPole)}
+.boutonVivant.primaire{--bg:var(--couleurAccent)}
+.boutonVivant.grand{font-size:17px;padding:14px 20px;border-radius:16px}
+
+/* ====================== Panneau options (fixé bas-droite) ====================== */
+.panneauOptions{position:fixed;right:12px;bottom:12px;display:grid;gap:4px;opacity:.92;z-index:200}
+.ligneOption{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--couleurTexteSecondaire)}
+
+/* ====================== Animations (fade/slide/blur) ====================== */
+.animeFadeIn{animation:fadeIn .35s ease both}
+.animeSlideUp{animation:slideUp .35s ease both}
+.animeBlurIn{animation:blurIn .35s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes blurIn{from{filter:blur(12px);opacity:.0}to{filter:blur(0);opacity:1}}
+
+/* ====================== Prefers-reduced-motion ====================== */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:0ms !important;scroll-behavior:auto !important}
+}

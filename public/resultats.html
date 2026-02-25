@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mewo Quiz Arena — Résultats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style/style.css" />
+  <meta name="theme-color" content="#0b0f18" />
+</head>
+<body class="modeClair pageMewo" id="pageMewo">
+
+  <div class="voileVideo" id="voileVideo" aria-hidden="true"></div>
+  <div class="colonnesLumineuses" id="colonnesLumineuses" aria-hidden="true"></div>
+  <canvas class="fondParticules" id="fondParticules" aria-hidden="true"></canvas>
+
+  <header class="enTete" id="enTete">
+    <div class="rubanEntete">
+      <strong class="marqueLigne">MEWO QUIZ ARENA</strong>
+      <span class="compteurGlobal" id="compteurGlobal">15 / 15</span>
+    </div>
+    <div class="barreProgression" id="barreProgression">
+      <div class="progressionInterne" id="progressionInterne" style="width:100%"></div>
+    </div>
+  </header>
+
+  <main class="contenuPrincipal" id="contenuPrincipal">
+    <section class="ecran ecranResultats ecranActif" id="ecranResultats" aria-labelledby="titreResultats">
+      <h2 class="titreSection" id="titreResultats">Résultats</h2>
+      <div class="carteResultat panneauVerre" id="carteResultat">
+        <h3 class="titreResultat" id="intituleResultat"></h3>
+        <p class="detailsFormation" id="detailsFormation"></p>
+        <ul class="listeMetiers" id="listeMetiers"></ul>
+      </div>
+
+      <div class="zoneActionsResultats" id="zoneActionsResultats">
+        <button class="boutonVivant discret boutonRejouer" id="boutonRejouer">Recommencer le quiz</button>
+        <button class="boutonVivant secondaire boutonPartager" id="boutonPartager">Partager</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panneauOptions" id="panneauOptions">
+    <label class="ligneOption"><input type="checkbox" id="optionMouvement" /> <span>Réduire les animations</span></label>
+    <label class="ligneOption"><input type="checkbox" id="optionModeSombre" /> <span>Mode sombre</span></label>
+  </aside>
+
+  <script type="module" src="../script/resultats.js"></script>
+</body>
+</html>

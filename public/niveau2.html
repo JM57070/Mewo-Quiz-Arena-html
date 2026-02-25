@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mewo Quiz Arena — N2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style/style.css" />
+  <meta name="theme-color" content="#0b0f18" />
+</head>
+<body class="modeClair pageMewo" id="pageMewo">
+
+  <div class="voileVideo" id="voileVideo" aria-hidden="true"></div>
+  <div class="colonnesLumineuses" id="colonnesLumineuses" aria-hidden="true"></div>
+  <canvas class="fondParticules" id="fondParticules" aria-hidden="true"></canvas>
+
+  <header class="enTete" id="enTete">
+    <div class="rubanEntete">
+      <strong class="marqueLigne">MEWO QUIZ ARENA</strong>
+      <span class="compteurGlobal" id="compteurGlobal">5 / 15</span>
+    </div>
+    <div class="barreProgression" id="barreProgression">
+      <div class="progressionInterne" id="progressionInterne" style="width:33%"></div>
+    </div>
+  </header>
+
+  <main class="contenuPrincipal" id="contenuPrincipal">
+
+    <!-- TRANSITION N2 -->
+    <section class="ecran transitionNiveau ecranN2 ecranActif" id="ecranN2">
+      <div class="contenuTransition panneauVerre">
+        <span class="cartoucheNiveau">NIVEAU 2</span>
+        <h2 class="titreTransition" id="titrePoleN2">Ton pôle</h2>
+        <p class="texteTransition">
+          <strong>Mise en situation — Ton premier stage de découverte</strong><br /><br />
+          Tu arrives pour la première fois dans une structure inconnue. L’équipe t’observe.
+          On te confie une demi‑journée d’observation, puis tu devras choisir ton poste.
+          Deux univers coexistent. Lequel vas‑tu rejoindre ?
+        </p>
+        <button class="boutonVivant primaire boutonStartN2" id="boutonStartN2">Commencer le niveau</button>
+      </div>
+    </section>
+
+    <!-- QUIZ N2 -->
+    <section class="ecran zoneQuiz" id="zoneQuiz" aria-live="polite" aria-atomic="true">
+      <div class="enteteNiveau" id="enteteNiveau">
+        <span class="badge cartoucheNiveau badgeNiveau">Niveau <strong id="niveauActuel">2</strong></span>
+        <span class="badge secondaire badgePole" id="badgePole">Pôle&nbsp;<strong id="libellePole">—</strong></span>
+      </div>
+
+      <div class="zoneQuestion panneauVerre" id="zoneQuestion">
+        <p class="intituleQuestion" id="intituleQuestion"></p>
+      </div>
+
+      <div class="grilleReponses grilleAB" id="grilleReponses" role="group" aria-label="Choix de réponse"></div>
+
+      <div class="zoneNavigation" id="zoneNavigation">
+        <button class="boutonVivant discret boutonPrecedent" id="boutonPrecedent">Précédent</button>
+        <button class="boutonVivant secondaire boutonSuivant" id="boutonSuivant" disabled>Suivant</button>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="panneauOptions" id="panneauOptions">
+    <label class="ligneOption"><input type="checkbox" id="optionMouvement" /> <span>Réduire les animations</span></label>
+    <label class="ligneOption"><input type="checkbox" id="optionModeSombre" /> <span>Mode sombre</span></label>
+  </aside>
+
+  <script type="module" src="../script/niveau2.js"></script>
+</body>
+</html>
