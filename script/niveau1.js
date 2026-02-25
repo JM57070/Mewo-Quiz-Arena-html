@@ -21,7 +21,14 @@ const boutonDemarrer = document.getElementById('boutonDemarrer');
 const boutonStartN1 = document.getElementById('boutonStartN1');
 
 // State
-let state = loadState() || { niveau:1, index:0, reponses:[], poleDominant:null, metierGroup:null, typeN3:null };
+let state = loadState() || { 
+  niveau:1, 
+  index:0, 
+  reponses:[], 
+  poleDominant:null, 
+  metierGroup:null, 
+  typeN3:null 
+};
 saveState(state);
 
 // Particules
@@ -29,7 +36,11 @@ const particles = initParticles(fondParticules);
 setThemeCouleur(getComputedStyle(document.documentElement).getPropertyValue('--couleurAccent').trim());
 
 // Accueil
-function show(elt){ for(const s of document.querySelectorAll('.ecran')) s.classList.remove('ecranActif'); elt.classList.add('ecranActif','animeFadeIn','animeSlideUp'); }
+function show(elt){ 
+  for(const s of document.querySelectorAll('.ecran')) s.classList.remove('ecranActif'); 
+  elt.classList.add('ecranActif','animeFadeIn','animeSlideUp'); 
+};
+
 function startAccueil(){
   mediaFond.play().catch(()=>{});
   show(ecranAccueil);
@@ -40,15 +51,21 @@ startAccueil();
 
 // Transitions
 boutonDemarrer.addEventListener('click', ()=>{
-  mediaFond.pause(); mediaFond.currentTime=0; mediaFond.style.display='none';
+  mediaFond.pause(); 
+  mediaFond.currentTime=0; mediaFond.style.display='none';
   show(ecranN1);
 });
+
 boutonStartN1.addEventListener('click', ()=>{
   show(zoneQuiz); renderQuestion();
 });
 
 // Quiz N1
-function getQ(){ return questionsNiveau1[state.index]; }
+function getQ(){
+   return questionsNiveau1[state.index]; 
+
+}
+
 
 function renderQuestion(){
   const q = getQ(); if(!q) return;
@@ -59,7 +76,8 @@ function renderQuestion(){
 
   q.choix.forEach(c=>{
     const b = document.createElement('button');
-    b.className='carteReponse'; b.type='button'; b.dataset.lettre=c.lettre; b.dataset.poleTag=c.poleTag;
+    b.className='carteReponse'; b.type='button'; 
+    b.dataset.lettre=c.lettre; b.dataset.poleTag=c.poleTag;
     b.innerHTML = `<strong class="libelleLettre">${c.lettre}</strong><span class="libelleChoix">${c.libelle}</span>`;
     b.addEventListener('click', ()=>{
       [...grilleReponses.children].forEach(x=>x.classList.remove('selectionnee'));
@@ -75,7 +93,7 @@ function renderQuestion(){
   progressionInterne.style.width = `${progress}%`;
   const qAbs = (state.index+1);
   compteurGlobalElt.textContent = `${qAbs} / 15`;
-}
+};
 
 function saveAnswer(){
   const sel = grilleReponses.querySelector('.selectionnee'); if(!sel) return false;
@@ -83,19 +101,22 @@ function saveAnswer(){
   state.reponses = state.reponses.filter(r => !(r.niveau===1 && r.numero===q.numero));
   state.reponses.push({ niveau:1, numero:q.numero, lettre: sel.dataset.lettre, poleTag: sel.dataset.poleTag });
   saveState(state); return true;
-}
+};
 
 boutonSuivant.addEventListener('click', ()=>{
   if(!saveAnswer()) return;
   if(state.index===4){
     // Fin N1 → compute pole + route N2
     // computeDominantPole est dans niveau2.js (re-computé), ici on stocke juste N1
-    state.niveau=2; state.index=0; saveState(state);
+    state.niveau=2; 
+    state.index=0; 
+    saveState(state);
     window.location.href = 'niveau2.html';
   } else {
     state.index++; saveState(state); renderQuestion();
   }
 });
+
 boutonPrecedent.addEventListener('click', ()=>{
   if(state.index>0){ state.index--; saveState(state); renderQuestion(); }
 });

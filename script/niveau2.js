@@ -39,25 +39,40 @@ titrePoleN2.textContent = (pole||'Ton pôle').toUpperCase();
 badgePole.hidden = false; libellePole.textContent = pole;
 
 // Transition → quiz
-function show(elt){ for(const s of document.querySelectorAll('.ecran')) s.classList.remove('ecranActif'); elt.classList.add('ecranActif','animeFadeIn','animeSlideUp'); }
+function show(elt){ 
+  for(const s of document.querySelectorAll('.ecran')) s.classList.remove('ecranActif'); 
+  elt.classList.add('ecranActif','animeFadeIn','animeSlideUp'); 
+}
+
 boutonStartN2.addEventListener('click', ()=>{ show(zoneQuiz); renderQuestion(); });
 
 // Quiz N2
-function getPack(){ return questionsN2[pole] || []; }
-function getQ(){ return getPack()[state.index]; }
+function getPack(){ 
+return questionsN2[pole] || []; 
+}
+
+function getQ(){ 
+return getPack()[state.index]; 
+}
+
 
 function renderQuestion(){
   const q = getQ(); if(!q){ // sécurité
-    state.niveau=3; state.index=0; saveState(state); window.location.href='niveau3.html'; return;
+    state.niveau=3; state.index=0; 
+    saveState(state); window.location.href='niveau3.html'; return;
   }
   document.getElementById('niveauActuel').textContent='2';
   intituleQuestionElt.textContent=`Q${q.numero} — ${q.intitule}`;
   grilleReponses.innerHTML='';
   q.choix.forEach(c=>{
     const b=document.createElement('button');
-    b.className='carteReponse'; b.type='button'; b.dataset.lettre=c.lettre;
+    b.className='carteReponse'; 
+    b.type='button'; 
+    b.dataset.lettre=c.lettre;
     b.innerHTML = `<strong class="libelleLettre">${c.lettre}</strong><span class="libelleChoix">${c.libelle}</span>`;
-    b.addEventListener('click', ()=>{ [...grilleReponses.children].forEach(x=>x.classList.remove('selectionnee')); b.classList.add('selectionnee'); boutonSuivant.disabled=false; navigator.vibrate?.(8); });
+    b.addEventListener('click', ()=>{ [...grilleReponses.children].forEach(x=>x.classList.remove('selectionnee')); b.classList.add('selectionnee'); 
+    boutonSuivant.disabled=false; 
+    navigator.vibrate?.(8); });
     grilleReponses.appendChild(b);
   });
 

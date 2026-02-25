@@ -7,20 +7,34 @@ export function loadState(){
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || null; }
   catch { return null; }
 }
+
 export function saveState(state){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
-export function clearState(){ localStorage.removeItem(STORAGE_KEY); }
+
+export function clearState(){ 
+  localStorage.removeItem(STORAGE_KEY); 
+
+}
 
 // ---------- Thèmes ----------
 export const couleursPole = {
-  info:'#0D47A1', sante:'#880E4F', animal:'#00796B', juridique:'#2E7D32', service:'#BF360C'
-};
+  info:'#0D47A1', 
+  sante:'#880E4F', 
+  animal:'#00796B', 
+  juridique:'#2E7D32', 
+  service:'#BF360C',
+}
+
 export function setThemeCouleur(hex){
   document.documentElement.style.setProperty('--couleurAccent', hex);
   document.documentElement.style.setProperty('--couleurPole', hex);
 }
-function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+function clamp(n,min,max){ 
+  return Math.max(min, Math.min(max, n)); 
+}
+
 function hslDeclinaison(hex, deltaLightness = 10){
   const c = hex.replace('#',''); const b = parseInt(c,16);
   const r=(b>>16)&255, g=(b>>8)&255, bl=b&255;
@@ -42,6 +56,7 @@ function hslDeclinaison(hex, deltaLightness = 10){
   const [R,G,B]=hslToRgb(h,s,newL);
   return `#${(1<<24 | (R<<16) | (G<<8) | B).toString(16).slice(1).toUpperCase()}`;
 }
+
 export function setDeclinaison(hex, typeAB){
   const delta = typeAB==='A' ? +14 : -10;
   document.documentElement.style.setProperty('--couleurDeclinaison', hslDeclinaison(hex, delta));
@@ -92,6 +107,7 @@ export function computeDominantPole(reponsesN1){
   let best=null, bestV=-1; for(const [k,v] of Object.entries(cpt)){ if(v>bestV){ best=k; bestV=v; } }
   return best || 'info';
 }
+
 export function computeMetierGroup(reponsesN2, pole){
   let a=0,b=0; reponsesN2.forEach(r=>{ if(r.lettre==='A') a++; else b++; });
   const isA=a>=b;
@@ -104,6 +120,7 @@ export function computeMetierGroup(reponsesN2, pole){
     default: return null;
   }
 }
+
 export function computeTypeN3(reponsesN3){
   let a=0,b=0; reponsesN3.forEach(r=>{ if(r.lettre==='A') a++; else b++; });
   return a>=b?'A':'B';
